@@ -1,0 +1,29 @@
+server:
+  user:
+    port: 9090
+  file:
+    port: 9091
+
+database:
+  mysql-master:
+    username: root
+    password: "7n.Tspbxii.5hkS"
+    host: 192.168.0.101
+    port: 13306
+    dbName: file_store
+    timeout: 10s
+
+dir:
+  #  从项目目录出发
+  tmpFile: "/temp"
+  logs: "/logs"
+
+rabbitmq:
+  #    // AsyncTransferEnable: 是否开启文件异步转移(默认同步)
+  asyncTransferEnable: true
+  #    // RabbitURL: rabbitmq服务的入口url
+  rabbitURL: "amqp://admin:admin@192.168.0.101:5672/"
+  #    // TransExchangeName: 用于文件transfer的交换机
+  transExchangeName: uploadserver.trans
+  #    // TransOSSQueueName: oss转移队列名
+  transOSSQueueName: oss
